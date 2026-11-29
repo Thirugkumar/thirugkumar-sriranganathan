@@ -76,7 +76,7 @@ export function BookingCalendar() {
       : 0;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <div className="glass rounded-2xl p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1">
           <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)} className="grid size-9 place-items-center rounded-full hover:bg-accent-soft">
@@ -122,7 +122,7 @@ export function BookingCalendar() {
                   ? "border-accent bg-accent text-accent-foreground"
                   : closed
                     ? "border-transparent bg-red-500/10 text-red-600 dark:text-red-400"
-                    : "border-border hover:border-accent",
+                    : "glass-pill hover:border-accent",
                 closed && !stopMode && "cursor-not-allowed",
               )}
             >

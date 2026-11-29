@@ -40,7 +40,7 @@ export function CurrencyPricing() {
   const sell = net + markupAmount;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <div className="glass rounded-2xl p-4 sm:p-6">
       <fieldset>
         <legend className="text-sm font-medium">Display currency</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -52,7 +52,7 @@ export function CurrencyPricing() {
               onClick={() => setCurrency(c)}
               className={cn(
                 "h-9 rounded-full border px-4 text-sm transition-colors",
-                c === currency ? "border-accent bg-accent text-accent-foreground" : "border-border hover:border-accent",
+                c === currency ? "border-accent bg-accent text-accent-foreground" : "glass-pill hover:border-accent",
               )}
             >
               {c}

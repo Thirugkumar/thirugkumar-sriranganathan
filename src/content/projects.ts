@@ -90,14 +90,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "salon360",
-    title: "Salon360",
+    slug: "wellness-care-management",
+    title: "Wellness Care Management System",
     subtitle: "Booking & management system",
     role: "Full-Stack Developer",
     category: "Full-Stack",
     stack: ["Laravel", "Blade", "MySQL"],
-    summary: "Salon booking, scheduling and an admin dashboard.",
-    highlights: ["Booking and scheduling.", "Service and staff modules."],
+    summary: "A wellness care management system with appointment booking, scheduling and an admin dashboard.",
+    highlights: ["Appointment booking and scheduling.", "Service and staff modules.", "Admin dashboard for day-to-day operations."],
   },
   {
     slug: "irrigation-iot",

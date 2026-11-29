@@ -8,17 +8,31 @@ import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { demos } from "@/components/demos";
 import { getProject, projects } from "@/content/projects";
+import { profile } from "@/content/profile";
+import { jsonLdScript, projectJsonLd } from "@/lib/structured-data";
 
 /** Pre-render every project page at build time (fully static). */
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
+const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` };
+
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  const title = `${project.title}: ${project.subtitle}`;
+  const description = `${project.summary} Built by ${profile.name} as ${project.role} with ${project.stack.slice(0, 4).join(", ")}.`;
+  return {
+    title,
+    description,
+    keywords: [...project.stack, project.role, profile.name],
+    alternates: { canonical: `/projects/${project.slug}` },
+    // Setting openGraph here replaces the inherited image, so re-attach the site share image.
+    openGraph: { type: "article", title, description, url: `/projects/${project.slug}`, images: [shareImage] },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage] },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
@@ -27,7 +41,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   if (!project) notFound();
 
   return (
-    <Container className="pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <Container className="relative pt-24 pb-16 sm:pt-28 sm:pb-24">
+      {/* Soft colour behind the glass, so the blur has something to catch. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute top-[45%] left-[5%] size-80 rounded-full glow-teal blur-[110px]" />
+        <div className="absolute right-[5%] bottom-[5%] size-80 rounded-full glow-violet blur-[110px]" />
+      </div>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(projectJsonLd(project))} />
       <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent">
         <ArrowLeft className="size-4" /> All projects
       </Link>

@@ -2,13 +2,25 @@ import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/types";
+import { cn } from "@/lib/utils";
+
+const glassBadge = "glass-pill";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/5"
+      className={cn(
+        // Glassmorphism: translucent fill + blur lets the background glow and logos show through.
+        "glass group flex h-full flex-col rounded-2xl p-6",
+        "transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-white/[0.06] hover:shadow-xl hover:shadow-accent/10",
+      )}
     >
+      {/* Soft teal sheen that appears on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-accent/20 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+      />
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-xs text-accent">{project.role}</p>
@@ -29,12 +41,12 @@ export function ProjectCard({ project }: { project: Project }) {
       <ul className="mt-5 flex flex-wrap gap-2">
         {project.stack.slice(0, 5).map((t) => (
           <li key={t}>
-            <Badge>{t}</Badge>
+            <Badge className={glassBadge}>{t}</Badge>
           </li>
         ))}
         {project.stack.length > 5 && (
           <li>
-            <Badge>+{project.stack.length - 5}</Badge>
+            <Badge className={glassBadge}>+{project.stack.length - 5}</Badge>
           </li>
         )}
       </ul>

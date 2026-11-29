@@ -1,4 +1,5 @@
 // Brand icons (lucide-react no longer ships brand logos).
+import { siFacebook, siInstagram, siWhatsapp, type SimpleIcon } from "simple-icons";
 
 type IconProps = React.ComponentProps<"svg">;
 
@@ -18,7 +19,26 @@ export function LinkedinIcon(props: IconProps) {
   );
 }
 
+/** Builds an icon component from a Simple Icons path. */
+function fromSimpleIcon(icon: SimpleIcon) {
+  function Icon(props: IconProps) {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+        <path d={icon.path} />
+      </svg>
+    );
+  }
+  return Icon;
+}
+
+export const WhatsappIcon = fromSimpleIcon(siWhatsapp);
+export const InstagramIcon = fromSimpleIcon(siInstagram);
+export const FacebookIcon = fromSimpleIcon(siFacebook);
+
 export const socialIcons: Record<string, (p: IconProps) => React.JSX.Element> = {
   GitHub: GithubIcon,
   LinkedIn: LinkedinIcon,
+  WhatsApp: WhatsappIcon,
+  Instagram: InstagramIcon,
+  Facebook: FacebookIcon,
 };

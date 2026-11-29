@@ -3,7 +3,8 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary: "bg-accent text-accent-foreground hover:opacity-90",
-  outline: "border border-border bg-card hover:border-accent hover:text-accent",
+  // Frosted glass (see `glass-pill` in globals.css).
+  outline: "glass-pill hover:border-accent hover:text-accent",
   ghost: "hover:bg-accent-soft hover:text-accent",
 } as const;
 

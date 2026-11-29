@@ -8,11 +8,16 @@ export function Work() {
   return (
     <Section
       id="work"
-      eyebrow="01 · Selected work"
+      eyebrow="03 · Selected work"
       title="Products I've helped build"
       description="Client work is under NDA, so selected projects include rebuilt interactive demos with sample data. Try them."
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="relative grid gap-6 md:grid-cols-2">
+        {/* Soft colour behind the glass cards, so the blur has something to catch. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute top-[10%] left-[15%] size-72 rounded-full glow-teal blur-[100px]" />
+          <div className="absolute right-[10%] bottom-[5%] size-80 rounded-full glow-violet blur-[110px]" />
+        </div>
         {featuredProjects.map((p, i) => (
           <Reveal key={p.slug} delay={(i % 2) * 0.08}>
             <ProjectCard project={p} />

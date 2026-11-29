@@ -2,7 +2,7 @@ import type { Experience } from "@/types";
 
 export const experience: Experience[] = [
   {
-    company: "Apptimus",
+    company: "Apptimus Tech",
     role: "Software Engineer",
     start: "Jan 2026",
     end: "Present",
@@ -12,7 +12,7 @@ export const experience: Experience[] = [
     ],
   },
   {
-    company: "Apptimus",
+    company: "Apptimus Tech",
     role: "Associate Software Engineer",
     start: "Jan 2025",
     end: "Jan 2026",
@@ -21,7 +21,7 @@ export const experience: Experience[] = [
     ],
   },
   {
-    company: "Apptimus",
+    company: "Apptimus Tech",
     role: "Trainee Software Engineer",
     start: "Jul 2024",
     end: "Jan 2025",

@@ -57,6 +57,13 @@ src/
 | Update the CV download | Replace `public/resume.pdf`. |
 | Change the accent colour | `--accent` / `--accent-soft` in `src/app/globals.css` (light and dark). |
 
+## Logo font licence
+
+The `thirugkumar.dev` wordmark ([src/components/ui/wordmark.tsx](src/components/ui/wordmark.tsx)) is made from the
+full **Sparling** font by Say Studio (https://sayfont.com/product/sparling/), shaped with kerning and converted to
+SVG outlines, so the font file itself is not shipped. Keep the purchase receipt as proof of licence. If the font
+files are ever loaded on the site directly (e.g. for headings), make sure the licence covers web embedding.
+
 ## Deploy (free)
 
 1. Push this folder to a GitHub repository.

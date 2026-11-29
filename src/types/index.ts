@@ -8,12 +8,18 @@ export type Profile = {
   shortName: string;
   role: string;
   tagline: string;
+  /** Short paragraph under the hero headline. */
+  heroIntro: string;
+  /** Paragraphs for the About section. */
+  about: string[];
   summary: string;
   location: string;
   email: string;
   phone: string;
   resumeUrl: string;
   socials: SocialLink[];
+  whatsappUrl: string;
+  personalSocials: SocialLink[];
   stats: { value: string; label: string }[];
 };
 
@@ -44,9 +50,18 @@ export type Project = {
   links?: SocialLink[];
 };
 
+export type Skill = {
+  name: string;
+  /** Brand logo from simple-icons (shown in the brand colour). */
+  icon?: import("simple-icons").SimpleIcon;
+  /** Generic icon for skills without a brand logo, plus its colour. */
+  lucide?: import("lucide-react").LucideIcon;
+  color?: string;
+};
+
 export type SkillGroup = {
   title: string;
-  skills: string[];
+  skills: Skill[];
 };
 
 export type Education = {
