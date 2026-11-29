@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thirugkumar · Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** and **Motion**.
+Every page is prerendered at build time, so it is fast and cheap to host.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Folder structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├─ app/                      # Routes only (thin files that compose components)
+│  ├─ layout.tsx             # Fonts, theme, header/footer, SEO metadata, JSON-LD
+│  ├─ page.tsx               # Home: Hero → Work → Experience → Skills → Contact
+│  ├─ projects/[slug]/       # Case-study page per project (static params)
+│  ├─ not-found.tsx
+│  ├─ sitemap.ts / robots.ts # SEO
+│  └─ globals.css            # Design tokens (light/dark) + Tailwind theme
+│
+├─ content/                  # ✏️ ALL TEXT LIVES HERE — edit these to update the site
+│  ├─ profile.ts             # Name, tagline, stats, socials, education, languages
+│  ├─ experience.ts          # Work history
+│  ├─ projects.ts            # Projects (featured flag, stack, highlights, demos)
+│  └─ skills.ts              # Skill groups + AI section
+│
+├─ components/
+│  ├─ ui/                    # Generic building blocks (Button, Badge, Section, Reveal…)
+│  ├─ layout/                # Header, footer, theme toggle
+│  ├─ sections/              # One file per home-page section
+│  ├─ demos/                 # Interactive rebuilds of real work (sample data)
+│  │  └─ index.tsx           # Registry: demo id → component
+│  └─ providers/             # Client-side context providers (theme)
+│
+├─ lib/                      # Helpers (cn) and site config (nav, URL)
+└─ types/                    # Shared TypeScript types for the content layer
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Rules of thumb**
 
-## Learn More
+- **Content is separate from UI.** To change text, edit `src/content/*`. Components never hard-code CV data.
+- **Server components by default.** Only interactive parts (`"use client"`) ship JavaScript: header, theme toggle, `Reveal` animation and demos.
+- **Design tokens in one place.** Colours are CSS variables in `globals.css`. Change `--accent` to re-theme the whole site.
 
-To learn more about Next.js, take a look at the following resources:
+## Common tasks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Task | Where |
+|---|---|
+| Add a project | Add an object to `src/content/projects.ts`. Its page is generated automatically. |
+| Add an interactive demo | Create `src/components/demos/my-demo.tsx`, register it in `demos/index.tsx`, add its id to `DemoId` in `src/types`, then list it in a project's `demos`. |
+| Update the CV download | Replace `public/resume.pdf`. |
+| Change the accent colour | `--accent` / `--accent-soft` in `src/app/globals.css` (light and dark). |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (free)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this folder to a GitHub repository.
+2. Import it at [vercel.com/new](https://vercel.com/new). No configuration is needed.
+3. Set the environment variable `NEXT_PUBLIC_SITE_URL` to your domain (for example, `https://thirugkumar.dev`) so the sitemap and social previews use the right URL.
