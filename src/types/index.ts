@@ -34,7 +34,7 @@ export type Experience = {
 export type ProjectCategory = "Full-Stack" | "Frontend" | "Embedded";
 
 /** Which interactive demo (if any) is shown on the project page. */
-export type DemoId = "booking-calendar" | "currency-pricing";
+export type DemoId = "booking-calendar" | "currency-pricing" | "job-tracker";
 
 export type Project = {
   slug: string;
